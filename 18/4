@@ -1,5 +1,5 @@
 class Zombie:
-    def __init__(self,name,hp):
+    def __init__(self, name, hp):
         self.name = name
         self.hp = hp
 
@@ -10,9 +10,9 @@ class Zombie:
         print(f"----------")
 
     def bite(self):
-        damage = int(input())
+        damage = int(input("Введите урон: "))
         self.hp -= damage
-        return self.hp if self.hp > 0 else print(f"{self.name} повержен")
+        return print(f"у {self.name} осталось {self.hp} хп") if self.hp > 0 else print(f"{self.name} повержен")
 
 m1 = Zombie("Мясник",100)
 m1.bite()
