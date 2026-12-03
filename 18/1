@@ -1,0 +1,16 @@
+class Monster:
+    def __init__(self,name,dmg, hp):
+        self.name = name
+        self.dmg = dmg
+        self.hp = hp
+
+    def show_info(self):
+        print(f"---Статус---")
+        print(f"Имя: {self.name}")
+        print(f"Здоровье: {self.hp}")
+        print(f"Урон: {self.dmg}")
+        print(f"----------")
+
+
+monster = Monster("Зомби", 10, 100)
+monster.show_info()
