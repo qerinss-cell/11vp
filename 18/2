@@ -1,0 +1,10 @@
+class Monstr:
+    def __init__(self,name):
+        self.name = name
+
+    def interduce(self):
+        print(f" Я {self.name}, и я хочу кушать")
+
+
+m = Monstr("Упырь")
+m.interduce()
