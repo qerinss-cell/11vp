@@ -1,0 +1,24 @@
+class Vampire:
+    def __init__(self, name, bloodust):
+        self.__bloodust = bloodust
+        self.__name = name
+    def get_name(self):
+        return self.__name
+
+    def get_bloodust(self):
+        return self.__bloodust
+
+    def set_bloodlust(self, value):
+        if value > 0 and value < 101:
+            self.__bloodust = value
+            print("жажда: ", self.__bloodust)
+        else:
+            print("Ошибка: уровень жажды крови должен быть от 0 до 100!")
+
+
+
+
+
+boss = Vampire("Балор", 99)
+boss.set_bloodlust(100)
+boss.set_bloodlust(1000)
