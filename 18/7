@@ -1,17 +1,31 @@
-class Inventory:
-    def __init__(self,gold):
-        self.__gold = gold 
+class Werewolf:
+    def __init__(self, name):
+        power = 15
+        form = "Человек"
+        self.power = power
+        self.form = form
+        self.__name = name
+        self.__form = form
+        self.__power = power
 
-    def get_gold(self):
-        return f"В кошельке {self.__gold} проклятых монет"
+    def get_stats(self):
+        return f"{self.__name} сейчас в форме: {self.__form}. Сила: {self.__power}"
 
-    def change_gold(self,amount):
-        count = self.__gold + amount
-        if count <= 0: 
-            print("Нелостаточнор монет лдля сделки")
+    def transform(self):
+        if  self.__form == "Человек":
+            self.__form = "Волк"
+            self.__power = 45
+            print(f"{self.__name} обрастает шерстью!")
         else:
-            return count
+            self.__form = "Человек"
+            self.__power = 15
+            print(f"{self.__name} снова становится человеком.")
 
-
-gold = Inventory(10)
-print(gold.change_gold(-10))
+vamp = Werewolf("HBH")
+print(vamp.get_stats())
+vamp.transform()
+print(vamp.get_stats())
+vamp.transform()
+print(vamp.get_stats())
+vamp.transform()
+vamp.transform()
