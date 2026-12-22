@@ -1,24 +1,17 @@
-class Vampire:
-    def __init__(self, name, bloodust):
-        self.__bloodust = bloodust
-        self.__name = name
-    def get_name(self):
-        return self.__name
+class Inventory:
+    def __init__(self,gold):
+        self.__gold = gold 
 
-    def get_bloodust(self):
-        return self.__bloodust
+    def get_gold(self):
+        return f"В кошельке {self.__gold} проклятых монет"
 
-    def set_bloodlust(self, value):
-        if value > 0 and value < 101:
-            self.__bloodust = value
-            print("жажда: ", self.__bloodust)
+    def change_gold(self,amount):
+        count = self.__gold + amount
+        if count <= 0: 
+            print("Нелостаточнор монет лдля сделки")
         else:
-            print("Ошибка: уровень жажды крови должен быть от 0 до 100!")
+            return count
 
 
-
-
-
-boss = Vampire("Балор", 99)
-boss.set_bloodlust(100)
-boss.set_bloodlust(1000)
+gold = Inventory(10)
+print(gold.change_gold(-10))
